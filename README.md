@@ -55,8 +55,18 @@ dsh plugin --profile web add 'github:Lex669/LumericalFDTD-skill#v1.3.0'
 
 本地开发时，可克隆仓库并在「添加插件」中选择仓库根目录。目录安装使用该副本的文件，移动目录后需要重新添加。
 
+### npx skills
+
+在项目根目录运行以下命令，按提示选择 Codex、Claude Code 等目标工具。`lumerical-fdtd` 全流程技能随附参考文档和 Python 模板。
+
+```bash
+npx skills add Lex669/LumericalFDTD-skill --skill lumerical-fdtd
+```
+
+新安装读取 GitHub 默认分支 `main` 上的技能。已安装的用户可在同一项目运行 `npx skills update lumerical-fdtd`，全局安装可加 `-g`。如果要固定版本，将安装命令中的仓库名替换为 `Lex669/LumericalFDTD-skill@v1.3.0`。
+
 > [!NOTE]
-> Codex 可根据自然语言调用 `skills/` 下的 4 个 FDTD 技能。Claude Code 使用表中的 `/fdtd-*` 命令。
+> 通过插件市场安装后，Codex 可根据自然语言调用 4 个 FDTD 技能，Claude Code 可使用表中的 `/fdtd-*` 命令。
 
 > [!NOTE]
 > 首次使用时，插件会自动探测本机 Lumerical Python 解释器，无需手动配置。

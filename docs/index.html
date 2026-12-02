@@ -477,7 +477,7 @@
       >
         <div class="section-rail">
           <h2 id="install-title">安装插件</h2>
-          <p>选择使用的 AI 工具，复制命令完成安装。</p>
+          <p>选择安装方式，复制命令完成安装。</p>
           <a
             class="text-link"
             href="https://github.com/Lex669/LumericalFDTD-skill#安装"
@@ -487,7 +487,7 @@
           </a>
         </div>
         <div class="install-content">
-          <div class="tabs" role="tablist" aria-label="选择安装工具">
+          <div class="tabs" role="tablist" aria-label="选择安装方式">
             <button
               id="tab-claude"
               role="tab"
@@ -516,6 +516,16 @@
               type="button"
             >
               DeepSeek Harness
+            </button
+            ><button
+              id="tab-skills"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-skills"
+              tabindex="-1"
+              type="button"
+            >
+              npx skills
             </button>
           </div>
           <div
@@ -595,6 +605,33 @@
             <p class="install-hint">
               桌面端可在「插件 → 添加插件」中粘贴命令里的 GitHub 地址。安装后在会话中输入
               <code>/lumerical-fdtd</code> 启动全流程。
+            </p>
+          </div>
+          <div
+            id="panel-skills"
+            class="install-panel"
+            role="tabpanel"
+            aria-labelledby="tab-skills"
+            tabindex="0"
+            hidden
+          >
+            <div class="terminal">
+              <div class="terminal-bar">
+                <span>npx skills / 全流程技能</span
+                ><button
+                  class="copy-button"
+                  data-copy="install-skills"
+                  type="button"
+                  aria-label="复制 npx skills 安装命令"
+                >
+                  复制
+                </button>
+              </div>
+              <pre><code id="install-skills">{{INSTALL_SKILLS}}</code></pre>
+            </div>
+            <p class="install-hint">
+              在项目根目录运行并选择目标工具。新安装读取 GitHub 的 <code>main</code>，已安装的技能可运行
+              <code>npx skills update lumerical-fdtd</code> 更新。
             </p>
           </div>
           <div class="requirements">

@@ -61,6 +61,7 @@ const replacements = {
   INSTALL_CLAUDE: escapeHtml(installation("Claude Code")),
   INSTALL_CODEX: escapeHtml(installation("Codex CLI")),
   INSTALL_DSH: escapeHtml(installation("DeepSeek Harness")),
+  INSTALL_SKILLS: escapeHtml(installation("npx skills")),
   CHANGELOG: releaseHtml,
 };
 let html = await readFile(path.join(site, "index.html"), "utf8");
