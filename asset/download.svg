@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 256 256" role="img" aria-labelledby="logo-title logo-description">
+  <title id="logo-title">LumericalFDTD</title>
+  <desc id="logo-description">Two turquoise wavefronts approach four grating slats. Three blue rays leave the grating on a rounded navy tile.</desc>
+
+  <defs>
+    <linearGradient id="tile" x1="26" y1="10" x2="219" y2="250" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#192F4E"/>
+      <stop offset=".56" stop-color="#10233F"/>
+      <stop offset="1" stop-color="#09172D"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="23" y1="9" x2="217" y2="250" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#527299"/>
+      <stop offset="1" stop-color="#1C3554"/>
+    </linearGradient>
+    <linearGradient id="grating" x1="93" y1="128" x2="126" y2="128" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6AEAD1"/>
+      <stop offset="1" stop-color="#D0FFF2"/>
+    </linearGradient>
+    <linearGradient id="orders" x1="145" y1="128" x2="208" y2="128" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#98F8FC"/>
+      <stop offset="1" stop-color="#729EFF"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="5" y="5" width="246" height="246" rx="55" fill="url(#tile)"/>
+  <rect x="6" y="6" width="244" height="244" rx="54" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+
+  <g fill="none" stroke-linecap="round">
+    <path d="M 49 109 V 147" stroke="#39B8C0" stroke-width="10"/>
+    <path d="M 70 100 V 156" stroke="#62E4DA" stroke-width="11"/>
+  </g>
+
+  <g fill="url(#grating)">
+    <path d="M 99 73 L 119 66 Q 125 64 125 70 V 82 Q 125 86 121 87 L 101 94 Q 95 96 95 90 V 78 Q 95 74 99 73 Z"/>
+    <path d="M 99 105 L 119 98 Q 125 96 125 102 V 114 Q 125 118 121 119 L 101 126 Q 95 128 95 122 V 110 Q 95 106 99 105 Z"/>
+    <path d="M 99 137 L 119 130 Q 125 128 125 134 V 146 Q 125 150 121 151 L 101 158 Q 95 160 95 154 V 142 Q 95 138 99 137 Z"/>
+    <path d="M 99 169 L 119 162 Q 125 160 125 166 V 178 Q 125 182 121 183 L 101 190 Q 95 192 95 186 V 174 Q 95 170 99 169 Z"/>
+  </g>
+
+  <g fill="none" stroke="url(#orders)" stroke-linecap="round">
+    <path d="M 146 104 L 196 68" stroke-width="14"/>
+    <path d="M 148 128 H 207" stroke-width="15"/>
+    <path d="M 146 152 L 196 188" stroke-width="14"/>
+  </g>
+</svg>
