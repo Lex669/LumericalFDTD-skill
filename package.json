@@ -1,0 +1,30 @@
+{
+  "name": "lumerical-fdtd-skills",
+  "version": "1.3.0",
+  "type": "module",
+  "description": "Ansys Lumerical FDTD simulation skills for DeepSeek Harness.",
+  "license": "MIT",
+  "author": "Lex669",
+  "homepage": "https://lex669.github.io/LumericalFDTD-skill/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Lex669/LumericalFDTD-skill.git"
+  },
+  "exports": {
+    ".": "./.dsh-plugin/index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./.dsh-plugin/icon.svg"
+  },
+  "files": [
+    ".dsh-plugin/index.js",
+    ".dsh-plugin/cordis.patch.yml",
+    ".dsh-plugin/icon.svg",
+    "locale/*.json",
+    ".dsh-plugin/docs",
+    "skills"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./.dsh-plugin/cordis.patch.yml" }
+  }
+}

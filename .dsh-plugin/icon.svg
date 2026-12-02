@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <defs>
+    <linearGradient id="fdtd-ring" x1="8" y1="28" x2="28" y2="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2f7cf6"/>
+      <stop offset="1" stop-color="#2ec5a8"/>
+    </linearGradient>
+  </defs>
+  <circle cx="18" cy="18" r="2.9" fill="url(#fdtd-ring)"/>
+  <circle cx="18" cy="18" r="6.6" fill="none" stroke="url(#fdtd-ring)" stroke-width="1.8" opacity="0.95"/>
+  <circle cx="18" cy="18" r="10.6" fill="none" stroke="url(#fdtd-ring)" stroke-width="1.5" opacity="0.6"/>
+  <circle cx="18" cy="18" r="14.2" fill="none" stroke="url(#fdtd-ring)" stroke-width="1.2" opacity="0.35"/>
+</svg>

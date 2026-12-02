@@ -1,33 +1,28 @@
 # LumericalFDTD Plugin
 
-![version](https://img.shields.io/badge/version-1.2.0-blue)
+![version](https://img.shields.io/badge/version-1.3.0-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 ![Ansys Lumerical](https://img.shields.io/badge/Ansys%20Lumerical-FDTD-orange)
 ![Made for](https://img.shields.io/badge/Made%20for-Claude%20Code-black)
 ![Made for](https://img.shields.io/badge/Made%20for-Codex-black)
+![Made for](https://img.shields.io/badge/Made%20for-DeepSeek%20Harness-black)
 
-Ansys Lumerical FDTD 仿真自动化 + 学术论文深度分析，Claude Code / Codex CLI 双生态插件。
+为 Claude Code、Codex CLI 和 DeepSeek Harness 提供 Ansys Lumerical FDTD 建模、仿真、数据分析与全流程自动化。
 
 项目官网源码位于 [`docs/`](docs/)，本地预览与 GitHub Pages 部署方式见下方说明。
 
 ## 功能概览
 
-### 🔬 FDTD 仿真（4 个分级 skills + 4 个 slash commands）
+### 🔬 FDTD 仿真（4 个分级 skills + Claude Code 4 个 slash commands）
 
-| Skill | Command | 用途 |
-|-------|---------|------|
-| `LumericalFDTD-modeling` | `/fdtd-model` | 构建几何模型（结构、材料、光源、监视器） |
-| `LumericalFDTD-simulation` | `/fdtd-simulate` | 执行仿真 + 自动 debug（最多 5 次重试） |
-| `LumericalFDTD-analysis` | `/fdtd-analyze` | 分析 .npz 数据 + 生成发表级图表 |
-| `LumericalFDTD` | `/fdtd-full` | 端到端全流程：建模 → 仿真 → 分析 → 验收 |
+| Skill | Claude Code | DeepSeek Harness | 用途 |
+|-------|-------------|------------------|------|
+| `lumerical-fdtd-modeling` | `/fdtd-model` | `/lumerical-fdtd-modeling` | 构建几何模型（结构、材料、光源、监视器） |
+| `lumerical-fdtd-simulation` | `/fdtd-simulate` | `/lumerical-fdtd-simulation` | 执行仿真 + 自动 debug（最多 5 次重试） |
+| `lumerical-fdtd-analysis` | `/fdtd-analyze` | `/lumerical-fdtd-analysis` | 分析 .npz 数据 + 生成发表级图表 |
+| `lumerical-fdtd` | `/fdtd-full` | `/lumerical-fdtd` | 端到端全流程：建模 → 仿真 → 分析 → 验收 |
 
 **能力覆盖**：衍射分析、超表面、波导、光栅、TGV 结构、场传播、参数扫描、逆设计优化。
-
-### 📄 论文总结
-
-| Skill | 用途 |
-|-------|------|
-| `paper-summarizer` | 结构化中文论文总结，逐图逐表 5 维度分析 |
 
 ## 安装
 
@@ -48,8 +43,20 @@ codex plugin marketplace add Lex669/AutoSim
 codex plugin add LumericalFDTD@autosim
 ```
 
+### DeepSeek Harness
+
+在桌面端打开「插件 → 添加插件」，粘贴 `github:Lex669/LumericalFDTD-skill#v1.3.0`。使用 Web 版时，在运行 Harness 的机器上执行以下命令。
+
+```bash
+dsh plugin --profile web add 'github:Lex669/LumericalFDTD-skill#v1.3.0'
+```
+
+如果 Web 服务正在运行，安装后重启服务以加载插件。在会话中输入 `/lumerical-fdtd` 启动全流程，也可以按上表调用单阶段技能。
+
+本地开发时，可克隆仓库并在「添加插件」中选择仓库根目录。目录安装使用该副本的文件，移动目录后需要重新添加。
+
 > [!NOTE]
-> Codex 端注册 `skills/` 下的 5 个技能，用自然语言描述仿真/分析/论文总结任务即可自动调用；`/fdtd-*` 斜杠命令仅在 Claude Code 端可用。
+> Codex 可根据自然语言调用 `skills/` 下的 4 个 FDTD 技能。Claude Code 使用表中的 `/fdtd-*` 命令。
 
 > [!NOTE]
 > 首次使用时，插件会自动探测本机 Lumerical Python 解释器，无需手动配置。
@@ -93,6 +100,9 @@ codex plugin add LumericalFDTD@autosim
 > [!TIP]
 > 分析脚本（`*_analysis.py`）修改后可反复执行，无需重跑仿真。
 
+> [!TIP]
+> DeepSeek Harness 中把上例的 `/fdtd-full`、`/fdtd-model`、`/fdtd-simulate`、`/fdtd-analyze` 换成 `/lumerical-fdtd`、`/lumerical-fdtd-modeling`、`/lumerical-fdtd-simulation`、`/lumerical-fdtd-analysis` 即可；也可以直接用自然语言描述任务，模型会按技能描述自动加载。
+
 ## 项目结构
 
 每个仿真项目遵循固定目录结构：
@@ -107,17 +117,32 @@ MyProject/
 └── REPORT.md     # 仿真报告
 ```
 
+插件自身的目录结构：
+
+```
+.claude-plugin/plugin.json   # Claude Code 清单（注册 skills 与 commands）
+.codex-plugin/plugin.json    # Codex CLI 清单（注册 skills/ 目录）
+package.json                 # DeepSeek Harness 组合包清单
+.dsh-plugin/                 # Cordis 补丁、技能注册入口和插件详情资源
+locale/                      # DeepSeek Harness 中英文插件介绍
+skills/                      # 4 个 FDTD 技能及配套文件
+commands/                    # Claude Code 的 4 个斜杠命令
+```
+
 ## 依赖
 
 - **Ansys Lumerical FDTD**（2025 R2 或兼容版本）
 - Lumerical 内置 Python 解释器（自动探测，无需用户配置）
 - Python packages：`numpy`、`matplotlib`（Lumerical 解释器自带）
 
-## 论文总结功能
-
-支持 PDF 路径、Arxiv URL、DOI。输出中文 8 章节结构化报告：基本信息、研究动机、方法、实验、图表详解、核心贡献、局限、总结。每个图表从类型、内容、关键观察、与论点关系、质量评价 5 个维度分析。
-
 ## 更新日志
+
+### 1.3.0 · 2026-12-02 — DeepSeek Harness 适配
+
+- 发布 `lumerical-fdtd-skills` 组合包，支持从 GitHub 安装。DeepSeek Harness 会话可通过斜杠命令调用 4 个 FDTD 技能。
+- 技能 frontmatter `name` 统一改为 kebab-case（`LumericalFDTD` → `lumerical-fdtd` 等），满足 DeepSeek Harness 与 Claude Code 的技能命名规范；`.claude-plugin/plugin.json`、`commands/*.md` 中的引用同步更新。
+- 技能说明补充 DeepSeek Harness 与 Claude Code 的 shell 调用、超时设置和文件读取方式。
+- 移除 `paper-summarizer` 技能，更新各宿主插件清单、README 和官网示例。
 
 ### 1.2.0 · 2026-09-07 — 图表归档 + Codex CLI 适配
 

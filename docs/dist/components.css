@@ -148,28 +148,6 @@
   color: var(--muted);
   overflow-wrap: anywhere;
 }
-.research-note {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px 28px;
-  align-items: center;
-  padding: 24px;
-  background: var(--accent-soft);
-  border-radius: 10px;
-  margin-top: 32px;
-}
-.research-note h3 {
-  font-size: 18px;
-}
-.research-note p {
-  color: var(--secondary);
-  font-size: 16px;
-  margin-top: 10px;
-}
-.research-note .text-link {
-  flex: none;
-  color: var(--ink);
-}
 .topic-line {
   display: flex;
   flex-wrap: wrap;

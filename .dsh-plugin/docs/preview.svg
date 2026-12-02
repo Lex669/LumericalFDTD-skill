@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <defs>
+    <pattern id="cells" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#94a3b8" opacity="0.4"/>
+    </pattern>
+    <mask id="aperture" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="300">
+      <rect x="0" y="0" width="640" height="300" fill="#ffffff"/>
+      <circle cx="320" cy="204" r="40" fill="#000000"/>
+    </mask>
+    <clipPath id="above-slab">
+      <rect x="40" y="36" width="560" height="156"/>
+    </clipPath>
+    <linearGradient id="wave" x1="320" y1="196" x2="320" y2="68" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2ec5a8" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#2f7cf6" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="40" y="36" width="560" height="228" rx="10" fill="url(#cells)" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="7 6" opacity="0.85"/>
+
+  <g clip-path="url(#above-slab)" fill="none" stroke="url(#wave)" stroke-linecap="round">
+    <path d="M 272 204 A 48 48 0 0 1 368 204" stroke-width="6" opacity="0.9"/>
+    <path d="M 244 204 A 76 76 0 0 1 396 204" stroke-width="5" opacity="0.65"/>
+    <path d="M 216 204 A 104 104 0 0 1 424 204" stroke-width="4" opacity="0.42"/>
+    <path d="M 188 204 A 132 132 0 0 1 452 204" stroke-width="3" opacity="0.24"/>
+  </g>
+
+  <g mask="url(#aperture)">
+    <rect x="40" y="196" width="560" height="30" fill="#475569" opacity="0.75"/>
+    <rect x="40" y="226" width="560" height="22" fill="#334155" opacity="0.65"/>
+  </g>
+  <circle cx="320" cy="204" r="40" fill="none" stroke="#2ec5a8" stroke-width="2.4" opacity="0.75"/>
+
+  <line x1="512" y1="72" x2="512" y2="176" stroke="#a855f7" stroke-width="2.4" stroke-dasharray="9 7" opacity="0.7"/>
+  <circle cx="512" cy="72" r="4" fill="#a855f7" opacity="0.8"/>
+  <circle cx="512" cy="176" r="4" fill="#a855f7" opacity="0.8"/>
+</svg>

@@ -1,8 +1,8 @@
 ---
-name: LumericalFDTD-simulation
+name: lumerical-fdtd-simulation
 description: |
-  执行 Ansys Lumerical FDTD 仿真脚本、自动迭代 debug、提取结果数据。当你需要运行FDTD仿真、调试仿真错误、提取.npz结果时使用此skill。
-  Execute Ansys Lumerical FDTD simulation scripts with automated debug loops and result extraction. Use when running FDTD simulations, debugging errors, or extracting .npz results.
+  执行 Ansys Lumerical FDTD 仿真脚本、自动迭代 debug、提取结果数据。适用于 `*_sim.py` 已存在（或由建模 skill 产出）的阶段；当你需要运行FDTD仿真、调试仿真错误、提取.npz结果时使用此skill。
+  Execute Ansys Lumerical FDTD simulation scripts with automated debug loops and result extraction. Applies once `*_sim.py` exists; use when running FDTD simulations, debugging errors, or extracting .npz results.
 ---
 
 # FDTD 仿真执行器
@@ -11,7 +11,7 @@ description: |
 
 本 skill **仅负责**仿真执行阶段：环境探测、运行仿真、错误修复、结果提取。输出 `.fsp` 和 `.npz` 文件。
 
-**不负责**：结构建模（→ `LumericalFDTD-modeling`）、数据分析与绘图（→ `LumericalFDTD-analysis`）、端到端全流程（→ `LumericalFDTD`）。
+**不负责**：结构建模（→ `lumerical-fdtd-modeling`）、数据分析与绘图（→ `lumerical-fdtd-analysis`）、端到端全流程（→ `lumerical-fdtd`）。
 
 ## 前置条件
 
@@ -62,24 +62,26 @@ C:\Program Files\Lumerical\v252\python\python.exe
 
 ```
 # 步骤 1：运行仿真脚本（耗时最长）
-bash: & 'PYTHON_PATH' 'path/to/project_sim.py'
+shell: & 'PYTHON_PATH' 'path/to/project_sim.py'      # DSH: pwsh 工具，设 timeoutMs；Claude Code: Bash，设 timeout
 
 # 步骤 2：确认输出
-bash: ls path/to/project/data/
+shell: ls path/to/project/data/
 # 预期：results.npz 等文件
 
 # 步骤 3：检查日志
-bash: cat path/to/project/fsp/*_p0.log
+shell: cat path/to/project/fsp/*_p0.log
 # 确认无致命错误
 ```
 
 ### 超时设置
 
-| 仿真规模 | timeout |
+| 仿真规模 | 超时（DSH `timeoutMs` / Claude Code `timeout`） |
 |---------|---------|
 | 简单 2D | 300,000ms (5 分钟) |
 | 中等 3D | 1,200,000ms (20 分钟) |
 | 大型参数扫描 | 6,000,000ms (100 分钟) |
+
+> DeepSeek Harness 的 `pwsh` 超时后命令转入后台 job（返回 job id），不会中断仿真：不要重复运行，改用 `job_output` 等待并收集结果。
 
 ## 错误处理循环（最多 5 次重试）
 

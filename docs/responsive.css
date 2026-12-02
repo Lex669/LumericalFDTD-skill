@@ -80,11 +80,6 @@
   .section-rail > p {
     max-width: 36em;
   }
-  .research-note {
-    flex-direction: column;
-    align-items: start;
-    gap: 12px;
-  }
 }
 @media (max-width: 650px) {
   html {
@@ -204,13 +199,6 @@
   .capabilities code {
     margin-top: 12px;
   }
-  .research-note {
-    padding: 22px;
-    margin-top: 28px;
-  }
-  .research-note p {
-    margin-top: 8px;
-  }
   .topic-line {
     gap: 8px 18px;
   }
@@ -222,6 +210,7 @@
   }
   .tabs button {
     padding-inline: 14px;
+    white-space: normal;
   }
   .terminal-bar {
     padding: 8px 12px;

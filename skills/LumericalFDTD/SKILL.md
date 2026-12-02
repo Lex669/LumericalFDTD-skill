@@ -1,9 +1,9 @@
 ---
-name: LumericalFDTD
+name: lumerical-fdtd
 description: |
   端到端 Ansys Lumerical FDTD 仿真自动化 — 从零构建模型、运行仿真、自动debug、数据分析与可视化全流程。当你需要完整的光学仿真项目（建模→仿真→分析→验收）时使用此skill。
   End-to-end Ansys Lumerical FDTD simulation automation — full pipeline from modeling through simulation to analysis and verification. Use when you need a complete photonics simulation project.
-  子技能（单独使用某个阶段）：建模用 LumericalFDTD-modeling / 仿真执行用 LumericalFDTD-simulation / 数据分析用 LumericalFDTD-analysis
+  子技能（单独使用某个阶段）：建模用 lumerical-fdtd-modeling / 仿真执行用 lumerical-fdtd-simulation / 数据分析用 lumerical-fdtd-analysis
 ---
 
 # Lumerical FDTD 全流程仿真
@@ -18,16 +18,16 @@ description: |
 2. **环境探测**（本会话首次时）— 定位 Lumerical Python 解释器路径
 3. **编写 `*_sim.py`** — 生成仿真脚本，包含结构构建、光源、监视器、`fdtd.run()`、数据保存
 
-> 仅需建模不跑仿真 → 改用 `LumericalFDTD-modeling` skill
+> 仅需建模不跑仿真 → 改用 `lumerical-fdtd-modeling` skill
 
 ### 阶段 B：执行仿真（不可跳过，不可省略）
 
-4. **运行仿真脚本** — 用 Bash 工具调用 Lumerical Python 解释器执行 `*_sim.py`
+4. **运行仿真脚本** — 用 shell 工具（DeepSeek Harness: `pwsh` / Claude Code: Bash）调用 Lumerical Python 解释器执行 `*_sim.py`
 5. **检查输出** — 确认 `.fsp` 和 `.npz` 文件已生成，检查日志无致命错误
 6. **如遇错误** — 读取 `references/common-errors.md`，修复脚本，回到步骤 4。**最多重试 5 次**，超过则向用户报告所有尝试过的修复及错误，请求人工介入
-7. **编写并运行 `*_analysis.py`** — 读取 `.npz` 数据，计算指标，绘图保存 `.png` 到**新建的 `pic/<label>_run_<NN>/` 子目录**（归档约定见「文件管理规则」；辅助函数 `new_run_dir` 见 `LumericalFDTD-analysis` skill 模板，只写入 `*_analysis.py`，不写入 `*_sim.py`）
+7. **编写并运行 `*_analysis.py`** — 读取 `.npz` 数据，计算指标，绘图保存 `.png` 到**新建的 `pic/<label>_run_<NN>/` 子目录**（归档约定见「文件管理规则」；辅助函数 `new_run_dir` 见 `lumerical-fdtd-analysis` skill 模板，只写入 `*_analysis.py`，不写入 `*_sim.py`）
 
-> 仅需分析已有数据 → 改用 `LumericalFDTD-analysis` skill
+> 仅需分析已有数据 → 改用 `lumerical-fdtd-analysis` skill
 
 ### 阶段 C：验收
 
@@ -73,7 +73,7 @@ if 重试次数 >= 最大重试:
 - [ ] `*_sim.py` — 仿真脚本
 - [ ] `*_analysis.py` — 分析脚本
 
-> **关键原则**：只创建 `.py` 文件不算完成任务。必须用 Bash 工具执行脚本、等待仿真跑完、生成 `.npz` 和 `.png` 输出。每个错误都是修正 skill 知识的机会。
+> **关键原则**：只创建 `.py` 文件不算完成任务。必须用 shell 工具执行脚本、等待仿真跑完、生成 `.npz` 和 `.png` 输出。每个错误都是修正 skill 知识的机会。
 
 ## 环境适配（首次对话必须执行）
 
@@ -114,6 +114,8 @@ test -f /opt/ansys_inc/v252/Lumerical/python/python && echo "found"
 ```
 
 若所有默认路径都不存在，**向用户询问**实际安装路径和版本号。
+
+> 若用户也提供不了可用解释器：可以继续编写脚本，但必须在交付时明确声明「脚本未经运行验证」，并说明缺少 Lumerical 解释器导致 Definition of Done 无法满足——不得声称任务已全部完成。
 
 ### 4. 调用方式
 
@@ -162,15 +164,26 @@ with lumapi.FDTD(hide=True) as fdtd:
 
 > 现成模板见 `scripts/template.py`
 
-## 用 Bash 执行脚本（阶段 B 核心操作）
+## 运行环境差异（DeepSeek Harness / Claude Code）
+
+| 能力 | DeepSeek Harness | Claude Code |
+|------|------------------|-------------|
+| 执行脚本 | `pwsh`（Windows）/ `bash`（Linux），超时参数 `timeoutMs` | Bash 工具，超时参数 `timeout` |
+| 读取文件 | `read` | Read |
+| 网页抓取 | `web_fetch` | WebFetch |
+| 加载技能 | 技能已在会话目录中，直接调用 `skill` 工具，或输入 `/lumerical-fdtd` | Skill 工具，或 `/fdtd-*` 命令 |
+
+## 用 shell 执行脚本（阶段 B 核心操作）
 
 ### 超时设置
 
-| 仿真规模 | timeout |
+| 仿真规模 | 超时（DSH `timeoutMs` / Claude Code `timeout`） |
 |---------|---------|
 | 简单 2D | 300,000ms (5 分钟) |
 | 中等 3D | 1,200,000ms (20 分钟) |
 | 大型参数扫描 | 6,000,000ms (100 分钟) |
+
+> DeepSeek Harness 的 `pwsh` 超时后会把命令**转入后台 job** 并返回 job id，不会杀掉进程：此时不要重复运行同一个仿真，改用 `job_output` 等待并收集输出；长仿真一开始就设足 `timeoutMs`。
 
 ## 仿真与后处理分离（必须遵守）
 
@@ -231,7 +244,7 @@ project_name_analysis.py  # 分析（纯数据读取，不调 lumapi.FDTD）
 | **2D/quasi-2D 必须设 `auto shutoff min`** | 默认自动关断 ~0.04 ps，光未到达监视器 |
 | **宽带波长 `wavelengths[0]` 是最长波** | 频率线性递增，波长递减 |
 | **print 特殊字符 -> GBK 乱码** | Windows 终端 GBK 编码报错 |
-| **Bash 不支持 `&` 操作符** | `&` 是 PowerShell 语法 |
+| **PowerShell 与 Bash 语法不同** | DSH 的 `pwsh` 用 `& '{PYTHON_PATH}' 'script.py'`；Git Bash 不支持 `&`，直接写路径 |
 | **改仿真模式后清除旧数据** | skip-if-exists 跳过所有重跑 |
 | **不用 `-c` 跑复杂 Python** | 引号嵌套与反斜杠冲突 |
 
@@ -250,11 +263,11 @@ project_name_analysis.py  # 分析（纯数据读取，不调 lumapi.FDTD）
 
 全流程过大时可按阶段拆开使用：
 
-| 子技能 | 用途 | 命令 |
-|--------|------|------|
-| `LumericalFDTD-modeling` | 仅构建几何模型，输出建模脚本 | `/fdtd-model` |
-| `LumericalFDTD-simulation` | 仅执行仿真 + debug，输出 .fsp/.npz | `/fdtd-simulate` |
-| `LumericalFDTD-analysis` | 仅分析数据 + 绘图，输出 .png | `/fdtd-analyze` |
+| 子技能 | 用途 | Claude Code 命令 | DeepSeek Harness 命令 |
+|--------|------|------------------|----------------------|
+| `lumerical-fdtd-modeling` | 仅构建几何模型，输出建模脚本 | `/fdtd-model` | `/lumerical-fdtd-modeling` |
+| `lumerical-fdtd-simulation` | 仅执行仿真 + debug，输出 .fsp/.npz | `/fdtd-simulate` | `/lumerical-fdtd-simulation` |
+| `lumerical-fdtd-analysis` | 仅分析数据 + 绘图，输出 .png | `/fdtd-analyze` | `/lumerical-fdtd-analysis` |
 
 ## 文件管理规则（必须遵守）
 
@@ -270,7 +283,7 @@ project_name_analysis.py  # 分析（纯数据读取，不调 lumapi.FDTD）
 ### 规则细节
 1. 创建新项目时，必须先在项目目录内建立 `fsp/`、`data/`、`pic/` 三个子目录
 2. Python 脚本中 `fdtd.save()` 保存 `.fsp` 到 `fsp/` 目录，数据 `np.savez()` 保存到 `data/` 目录
-3. 每次运行分析脚本，必须在 `pic/` 下新建 `<label>_run_<NN>` 子目录：`label` 为仿真内容概括标签（1–3 个关键词 snake_case，如 `glass_gaussian`、`si_planewave_1550nm`；用户未指定时由模型根据材料/光源/关键参数生成），`NN` 为同标签序号（`01` 起，扫描已有 `<label>_run_*` 目录取最大 + 1）。所有 `plt.savefig()` 写入该子目录，**禁止直接写 `pic/` 根目录**——每次运行保留独立历史，固定文件名不互相覆盖（完整约定与辅助函数 `new_run_dir` 见 `LumericalFDTD-analysis` skill）
+3. 每次运行分析脚本，必须在 `pic/` 下新建 `<label>_run_<NN>` 子目录：`label` 为仿真内容概括标签（1–3 个关键词 snake_case，如 `glass_gaussian`、`si_planewave_1550nm`；用户未指定时由模型根据材料/光源/关键参数生成），`NN` 为同标签序号（`01` 起，扫描已有 `<label>_run_*` 目录取最大 + 1）。所有 `plt.savefig()` 写入该子目录，**禁止直接写 `pic/` 根目录**——每次运行保留独立历史，固定文件名不互相覆盖（完整约定与辅助函数 `new_run_dir` 见 `lumerical-fdtd-analysis` skill）
 4. 子实验目录（如 `TGV_Waist_vs_Lambda/`）内部也遵循同样的 `fsp/data/pic` 分类，`pic/` 内同样按 run 子目录归档
 5. 禁止将 `.fsp`、`.npz`、`.png` 文件散落在项目根目录
 6. 每次完成仿真+分析后，更新项目根目录的 `REPORT.md`，追加新结果和图表说明，并注明图表所在 run 目录路径（如 `pic/glass_gaussian_run_02/`）

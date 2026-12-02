@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Lumerical FDTD 光子仿真",
+    "description": "用 /lumerical-fdtd 完成 Ansys Lumerical FDTD 的建模、仿真、分析与验收，也可以分别调用 /lumerical-fdtd-modeling、/lumerical-fdtd-simulation 和 /lumerical-fdtd-analysis。运行仿真需要在 Harness 所在的机器上安装 Lumerical FDTD 并具备有效许可。",
+    "detail": ".dsh-plugin/docs/DETAIL.md"
+  }
+}

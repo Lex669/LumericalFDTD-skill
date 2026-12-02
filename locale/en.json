@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Lumerical FDTD skills",
+    "description": "Run the full Ansys Lumerical FDTD workflow with /lumerical-fdtd, or use /lumerical-fdtd-modeling, /lumerical-fdtd-simulation, and /lumerical-fdtd-analysis for individual phases. Running a simulation requires Lumerical FDTD and a valid license on the machine running Harness.",
+    "detail": ".dsh-plugin/docs/DETAIL.md"
+  }
+}

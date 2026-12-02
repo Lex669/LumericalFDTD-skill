@@ -5,7 +5,7 @@ description: FDTD全流程自动化 — 从零开始完成建模→仿真→分�
 
 # FDTD 全流程自动化
 
-使用 **LumericalFDTD** skill，严格按以下三阶段执行：
+使用 **lumerical-fdtd** skill，严格按以下三阶段执行：
 
 ### 阶段 A：准备与建模
 1. 理解需求 — 器件结构、材料、光源、监视器、验收条件

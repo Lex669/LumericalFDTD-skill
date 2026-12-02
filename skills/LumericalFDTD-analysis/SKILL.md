@@ -1,8 +1,8 @@
 ---
-name: LumericalFDTD-analysis
+name: lumerical-fdtd-analysis
 description: |
-  分析 Ansys Lumerical FDTD 仿真结果 — 读取.npz数据、计算光学指标、生成发表级图表。当你需要分析FDTD结果、绘制场分布图、计算透射率/衍射效率时使用此skill。
-  Analyze Ansys Lumerical FDTD simulation results — load .npz data, compute optical metrics, generate publication-quality figures. Use when analyzing FDTD results, plotting field distributions, computing transmission/diffraction efficiency.
+  分析 Ansys Lumerical FDTD 仿真结果 — 读取.npz数据、计算光学指标、生成发表级图表。适用于 `data/*.npz` 已存在的阶段；当你需要分析FDTD结果、绘制场分布图、计算透射率/衍射效率时使用此skill。
+  Analyze Ansys Lumerical FDTD simulation results — load .npz data, compute optical metrics, generate publication-quality figures. Applies once `data/*.npz` exists; use when analyzing FDTD results, plotting field distributions, computing transmission/diffraction efficiency.
 ---
 
 # FDTD 数据分析器
@@ -11,7 +11,7 @@ description: |
 
 本 skill **仅负责**数据分析与可视化阶段：读取 `.npz` 数据、计算光学指标、绘制图表、验证验收条件。输出 `.png` 图表文件。
 
-**不负责**：结构建模（→ `LumericalFDTD-modeling`）、仿真执行（→ `LumericalFDTD-simulation`）、端到端全流程（→ `LumericalFDTD`）。
+**不负责**：结构建模（→ `lumerical-fdtd-modeling`）、仿真执行（→ `lumerical-fdtd-simulation`）、端到端全流程（→ `lumerical-fdtd`）。
 
 ## 前置条件
 
@@ -21,7 +21,7 @@ description: |
 
 ### 1. 确认数据可用
 
-```bash
+```powershell
 ls path/to/project/data/
 # 确认 results.npz 等文件存在
 ```
@@ -78,7 +78,7 @@ plt.close()
 
 ### 3. 运行分析脚本
 
-```bash
+```powershell
 & 'PYTHON_PATH' 'path/to/project_analysis.py'
 ```
 

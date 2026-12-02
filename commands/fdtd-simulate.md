@@ -5,7 +5,7 @@ description: 执行FDTD仿真 — 运行仿真脚本、自动debug、提取结�
 
 # FDTD 仿真执行
 
-使用 **LumericalFDTD-simulation** skill 完成以下工作：
+使用 **lumerical-fdtd-simulation** skill 完成以下工作：
 
 1. 环境探测（本会话首次）— 定位 Lumerical Python 解释器
 2. 运行仿真脚本 — 调用 Lumerical Python 解释器执行 `*_sim.py`

@@ -7,7 +7,7 @@
     <title>LumericalFDTD · 让光学仿真，从一句话开始</title>
     <meta
       name="description"
-      content="连接 Claude Code、Codex 与 Ansys Lumerical FDTD，贯通光学建模、仿真、数据分析与报告。开源科研自动化插件。"
+      content="面向 Claude Code、Codex 和 DeepSeek Harness 的 Ansys Lumerical FDTD 开源插件，支持光学建模、仿真和数据分析。"
     />
     <meta
       property="og:title"
@@ -15,7 +15,7 @@
     />
     <meta
       property="og:description"
-      content="从自然语言需求，到光学模型、仿真数据和科研图表。面向 Claude Code 与 Codex 的开源自动化插件。"
+      content="在 Claude Code、Codex 或 DeepSeek Harness 中完成光学建模、运行 FDTD 仿真并生成科研图表。"
     />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#f4f1ec" />
@@ -108,8 +108,8 @@
             让光学仿真，<br />从一句话开始<span class="period">。</span>
           </h1>
           <p class="hero-description">
-            面向 Claude Code 与 Codex 的本地 FDTD 自动化插件。连接你已有的 Ansys
-            Lumerical 环境，完成建模、仿真与分析。
+            在 Claude Code、Codex 或 DeepSeek Harness 中调用本地 Ansys
+            Lumerical FDTD，完成建模、仿真与分析。
           </p>
           <div class="hero-actions">
             <a class="button primary" href="#install">查看安装命令</a
@@ -119,7 +119,8 @@
             需要本地 Ansys Lumerical FDTD 及有效许可。
           </p>
           <div class="hero-badges">
-            <span>Claude Code</span><span>Codex</span><span>MIT 开源</span>
+            <span>Claude Code</span><span>Codex</span><span>DeepSeek Harness</span
+            ><span>MIT 开源</span>
           </div>
         </div>
         <figure class="optics-art">
@@ -442,41 +443,25 @@
             <p>
               定义结构与材料，配置光源、监视器和网格，把需求转化为仿真模型。
             </p>
-            <code>LumericalFDTD-modeling</code>
+            <code>lumerical-fdtd-modeling</code>
           </article>
           <article>
             <h3>运行仿真</h3>
             <p>
               执行脚本、诊断错误并尝试修复，提取结果数据，最多自动重试 5 次。
             </p>
-            <code>LumericalFDTD-simulation</code>
+            <code>lumerical-fdtd-simulation</code>
           </article>
           <article>
             <h3>理解数据</h3>
             <p>读取 .npz 数据，分析光谱和场分布，生成用于科研表达的图表。</p>
-            <code>LumericalFDTD-analysis</code>
+            <code>lumerical-fdtd-analysis</code>
           </article>
           <article>
             <h3>贯通全流程</h3>
             <p>从建模到仿真、分析与验收，组织完整的项目文件和研究报告。</p>
-            <code>LumericalFDTD</code>
+            <code>lumerical-fdtd</code>
           </article>
-        </div>
-        <div class="research-note">
-          <div>
-            <h3>论文阅读与图表分析</h3>
-            <p>
-              输入 PDF、Arxiv URL 或
-              DOI，生成八章节中文报告；从内容、观察和论证关系等五个维度，逐图逐表分析。
-            </p>
-          </div>
-          <a
-            class="text-link"
-            href="https://github.com/Lex669/LumericalFDTD-skill/tree/main/skills/paper-summarizer"
-            target="_blank"
-            rel="noopener noreferrer"
-            >了解论文总结
-          </a>
         </div>
         <div class="topic-line">
           <span>为你的研究方向</span><span>衍射</span><span>超表面</span
@@ -521,6 +506,16 @@
               type="button"
             >
               Codex
+            </button
+            ><button
+              id="tab-dsh"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-dsh"
+              tabindex="-1"
+              type="button"
+            >
+              DeepSeek Harness
             </button>
           </div>
           <div
@@ -575,6 +570,33 @@
               Codex CLI v0.121+：用自然语言描述任务，自动调用对应技能。
             </p>
           </div>
+          <div
+            id="panel-dsh"
+            class="install-panel"
+            role="tabpanel"
+            aria-labelledby="tab-dsh"
+            tabindex="0"
+            hidden
+          >
+            <div class="terminal">
+              <div class="terminal-bar">
+                <span>DeepSeek Harness / 插件安装</span
+                ><button
+                  class="copy-button"
+                  data-copy="install-dsh"
+                  type="button"
+                  aria-label="复制 DeepSeek Harness 安装命令"
+                >
+                  复制
+                </button>
+              </div>
+              <pre><code id="install-dsh">{{INSTALL_DSH}}</code></pre>
+            </div>
+            <p class="install-hint">
+              桌面端可在「插件 → 添加插件」中粘贴命令里的 GitHub 地址。安装后在会话中输入
+              <code>/lumerical-fdtd</code> 启动全流程。
+            </p>
+          </div>
           <div class="requirements">
             <span class="requirement-icon" aria-hidden="true">i</span>
             <div>
@@ -592,8 +614,7 @@
           </div>
           <noscript
             ><p>
-              当前浏览器未启用 JavaScript。请通过上方安装文档查看 Codex
-              命令和更多使用说明。
+              当前浏览器未启用 JavaScript。请通过上方安装文档查看各工具的命令和更多使用说明。
             </p></noscript
           >
         </div>
@@ -645,16 +666,7 @@
               tabindex="-1"
               type="button"
             >
-              <span>运行与调试</span></button
-            ><button
-              id="example-tab-paper"
-              role="tab"
-              aria-selected="false"
-              aria-controls="example-paper"
-              tabindex="-1"
-              type="button"
-            >
-              <span>论文深度阅读</span>
+              <span>运行与调试</span>
             </button>
           </div>
           <div class="example-main">
@@ -746,37 +758,6 @@
                 </p>
                 <div class="file-tags">
                   <span>执行日志</span><span>结果数据</span>
-                </div>
-              </div>
-            </div>
-            <div
-              id="example-paper"
-              role="tabpanel"
-              aria-labelledby="example-tab-paper"
-              tabindex="0"
-              hidden
-            >
-              <div class="example-top">
-                <button
-                  class="copy-button"
-                  data-copy="prompt-paper"
-                  type="button"
-                  aria-label="复制论文总结示例"
-                >
-                  复制需求
-                </button>
-              </div>
-              <p id="prompt-paper" class="prompt-text">
-                深度总结我提供的论文
-                PDF，用中文梳理研究动机、方法、实验和核心贡献，并逐图逐表分析关键观察、论证关系与局限。
-              </p>
-              <div class="example-result">
-                <span class="result-label">预期产物</span>
-                <p>
-                  八章节结构化中文报告，以及每张图表的五维分析。请在本地工具中附上论文路径或链接。
-                </p>
-                <div class="file-tags">
-                  <span>中文报告</span><span>图表详解</span>
                 </div>
               </div>
             </div>

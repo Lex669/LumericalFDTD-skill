@@ -1,7 +1,7 @@
 {
   "name": "LumericalFDTD",
-  "version": "1.2.0",
-  "description": "Ansys Lumerical FDTD Python API automation — end-to-end photonics simulation pipeline with four fine-grained skills (modeling, simulation, analysis, full-pipeline) and slash commands for each phase. Includes deep academic paper summarization with per-figure analysis. Covers diffraction, metasurfaces, waveguides, gratings, TGV structures, and general optics/photonics design.",
+  "version": "1.3.0",
+  "description": "Automate Ansys Lumerical FDTD with four skills and slash commands for modeling, simulation, analysis, and the full workflow. Covers diffraction, metasurfaces, waveguides, gratings, TGV structures, and general photonics design.",
   "author": {
     "name": "Lex669"
   },
@@ -18,33 +18,25 @@
     "diffraction",
     "waveguide",
     "metasurface",
-    "TGV",
-    "paper-summarization",
-    "academic",
-    "figure-analysis",
-    "literature-review"
+    "TGV"
   ],
   "components": {
     "skills": [
       {
-        "name": "LumericalFDTD",
+        "name": "lumerical-fdtd",
         "path": "skills/LumericalFDTD/SKILL.md"
       },
       {
-        "name": "LumericalFDTD-modeling",
+        "name": "lumerical-fdtd-modeling",
         "path": "skills/LumericalFDTD-modeling/SKILL.md"
       },
       {
-        "name": "LumericalFDTD-simulation",
+        "name": "lumerical-fdtd-simulation",
         "path": "skills/LumericalFDTD-simulation/SKILL.md"
       },
       {
-        "name": "LumericalFDTD-analysis",
+        "name": "lumerical-fdtd-analysis",
         "path": "skills/LumericalFDTD-analysis/SKILL.md"
-      },
-      {
-        "name": "paper-summarizer",
-        "path": "skills/paper-summarizer/SKILL.md"
       }
     ],
     "commands": [

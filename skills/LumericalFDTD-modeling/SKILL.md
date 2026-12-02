@@ -1,5 +1,5 @@
 ---
-name: LumericalFDTD-modeling
+name: lumerical-fdtd-modeling
 description: |
   为 Ansys Lumerical FDTD 构建光学仿真模型（几何结构、材料、光源、监视器）。当你需要创建FDTD几何模型、设置材料属性、配置光源和监视器、定义网格覆盖时使用此skill。
   Build optical simulation models for Ansys Lumerical FDTD (geometry, materials, sources, monitors). Use when creating FDTD geometry, setting material properties, configuring sources and monitors, defining mesh overrides.
@@ -11,7 +11,7 @@ description: |
 
 本 skill **仅负责**结构建模阶段：构建几何、设置材料、配置光源和监视器、定义网格覆盖。输出纯建模脚本（不含 `fdtd.run()`），供后续仿真 skill 使用。
 
-**不负责**：运行仿真（→ `LumericalFDTD-simulation`）、数据分析（→ `LumericalFDTD-analysis`）、端到端全流程（→ `LumericalFDTD`）。
+**不负责**：运行仿真（→ `lumerical-fdtd-simulation`）、数据分析（→ `lumerical-fdtd-analysis`）、端到端全流程（→ `lumerical-fdtd`）。
 
 ## 工作流
 
